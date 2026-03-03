@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futura | Multi-Dashboard Hub</title>
+    <meta name="description" content="A futuristic, premium web application with Admin and User dashboards.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="loader" class="loader-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <div id="custom-cursor"></div>
+    <div id="cursor-follower"></div>
+
+    <div id="parallax-bg"></div>
+
+    <main id="app">
+        <!-- Login View -->
+        <section id="login-view" class="view active">
+            <div class="glass-container login-card">
+                <h1 class="glow-text">Welcome Back</h1>
+                <p class="subtitle">Access the future</p>
+                <form id="login-form">
+                    <div class="input-group">
+                        <input type="text" id="username" placeholder="Username" required autocomplete="off">
+                        <span class="bar"></span>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="password" placeholder="Password" required>
+                        <span class="bar"></span>
+                    </div>
+                    <button type="submit" class="btn-primary glow-btn">
+                        <span>Initiate Access</span>
+                    </button>
+                    <div id="login-error" class="error-msg"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard View -->
+        <section id="admin-view" class="view">
+            <aside class="sidebar glass">
+                <div class="brand">
+                    <span class="logo">f</span>
+                    <h2>Futura <span>Admin</span></h2>
+                </div>
+                <nav>
+                    <a href="#" class="nav-item active" data-nav="dashboard">Dashboard</a>
+                    <a href="#" class="nav-item" data-nav="products">Products</a>
+                    <a href="#" class="nav-item" data-nav="settings">Settings</a>
+                </nav>
+            </aside>
+
+            <section class="main-content">
+                <header class="top-nav glass">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search systems...">
+                    </div>
+                    <div class="user-actions">
+                        <button class="logout-btn glow-logout">Logout</button>
+                    </div>
+                </header>
+
+                <div class="content-body">
+                    <div class="section-title">
+                        <h1 class="glow-text">System Inventory</h1>
+                        <p>Real-time node status</p>
+                    </div>
+                    <div id="product-grid" class="grid">
+                        <!-- Products will be injected here -->
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- User Dashboard View -->
+        <section id="user-view" class="view">
+            <div class="user-dashboard-container">
+                <header class="top-nav-user glass">
+                    <div class="brand">
+                        <span class="logo">f</span>
+                        <h2>Futura <span>User</span></h2>
+                    </div>
+                    <button class="logout-btn-user glow-logout">Logout</button>
+                </header>
+
+                <div class="user-content">
+                    <div class="welcome-header">
+                        <h1 class="glow-text-alt">Environmental Analysis</h1>
+                        <p>Local temporal metrics</p>
+                        <div class="weather-search glass">
+                            <input type="text" id="weather-city-input" placeholder="Enter city name..."
+                                autocomplete="off">
+                            <button id="weather-search-btn" class="btn-search">
+                                <span>Analyze Location</span>
+                            </button>
+                        </div>
+                        <div id="weather-status" class="search-status"></div>
+                    </div>
+                    <div id="weather-container" class="weather-grid">
+                        <!-- Weather cards will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
